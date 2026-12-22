@@ -80,7 +80,7 @@ for name, drawing in figures.items():
     renderSVG.drawToFile(drawing,str(ROOT/'figures'/f'{name}.svg'))
 
 c = Canvas(str(ROOT/'docs/research_project_2.pdf'),pagesize=(596,842),invariant=True)
-c.setTitle('Erv1C and cytochrome c | A retrospective model comparison')
+c.setTitle('Erv1C and cytochrome c | Model geometry and cluster selection')
 c.setAuthor('Jagadrupa Sahoo')
 
 
@@ -103,22 +103,45 @@ def page(n, title, section):
     put(48,715,section,11,bold,grey)
     c.setStrokeColor(pale)
     c.line(48,57,548,57)
-    put(48,37,'Jagadrupa Sahoo     /     Research Project 2     /     2022 dissertation, 2026 reanalysis',9,regular,grey)
-    put(525,37,f'{n} / 3',9,bold)
+    put(48,37,'Jagadrupa Sahoo     /     Research Project 2     /     Erv1C and cytochrome c',9,regular,grey)
+    put(525,37,f'{n} / 4',9,bold)
     c.linkURL('https://github.com/jagadrupa/erv1c-cytochrome-c',(48,27,480,52))
 
 
 page(1,'Erv1C and cytochrome c','Do lower docking scores consistently coincide with shorter cofactor gaps?')
-paragraph(679,'The original MSc project compared wild-type and variant Erv1C in complex with cytochrome c. I revisited the final-round models to ask whether the choice of a single cluster for each orientation changes the answer. The HADDOCK score describes the whole complex. The gap measures the separation between a reported pair of atoms on FAD and haem.')
+paragraph(679,'This project compares wild-type and variant Erv1C in complex with cytochrome c. I compared the final-round models to ask whether the choice of a single cluster for each orientation changes the answer. The HADDOCK score describes the whole complex. The gap measures the separation between a reported pair of atoms on FAD and haem.')
 renderPDF.draw(figures['gaps'],c,48,310)
 put(48,282,'Seven comparisons, two different patterns',15,bold)
 paragraph(255,'The variant scored lower in every comparison. The gap shortened in three and lengthened in four. G6 stands out because both retained variant clusters give a longer gap. In G1 and G5, the direction changes with the cluster selected.')
 paragraph(177,'A static model cannot establish the rate of electron transfer or the effect on reductase activity. This analysis describes the retained predictions and their sensitivity to selection.')
 put(48,103,'Original supervision    Dr Hui Lu and Dr Steve Prince',10,bold,teal)
-put(48,84,'University of Manchester, BIOL61280. This retrospective brief is separate from the dissertation.',10,regular,grey)
+put(48,84,'Explore the 3D models at jagadrupa.github.io/erv1c-cytochrome-c/',10,regular,grey)
 c.showPage()
 
-page(2,'How much depends on cluster choice?','Dissertation Tables 4 and 7, printed pages 24 and 30')
+page(2,'Do the rings meet at a right angle?','A direct measurement of the angle between FAD and haem')
+paragraph(676,'The three contact models that also match the printed cofactor gap have angles from 83.7° to 87.7°. All three are wild type. The other six span 23.5° to 69.4°. Looking only at the easiest models to verify would give a misleadingly narrow view of the geometry.')
+put(48,586,'Contact model',10,bold,grey)
+put(189,586,'Parallel   0°',10,bold,grey)
+put(400,586,'90°   Perpendicular',10,bold,grey)
+for i,r in enumerate(read('data/results/orientations.csv')):
+    y=556-26*i
+    v=float(r['angle_deg'])
+    color=teal if r['printed_gap_match']=='1' else navy
+    put(48,y,r['group']+'   '+r['form'],11,regular,color)
+    c.setFillColor(pale)
+    c.rect(189,y,297,8,stroke=0,fill=1)
+    c.setFillColor(color)
+    c.rect(189,y,v*3.3,8,stroke=0,fill=1)
+    put(510,y,f'{v:.1f}°',10,bold,color)
+put(48,317,'Teal marks a match to the selected gap and atom labels. All nine match a contact report.',10,regular,grey)
+put(48,271,'What can we recover from the contact reports?',14,bold)
+paragraph(245,'Each of nine contact reports matched a unique candidate within a set of 20 coordinate exports. The check used 129 heavy-atom distances. The G1 variant matched an earlier export, so its identity as the final model remains uncertain.')
+paragraph(168,'I fitted planes to the haem and nearer FAD ring systems. Changing the atoms used for either fit moved each angle by less than one degree. The broad range reflects different archived geometries. It cannot establish the frequency of each orientation in solution.')
+put(48,86,'Open the interactive structure viewer',11,bold,teal)
+c.linkURL('https://jagadrupa.github.io/erv1c-cytochrome-c/',(48,79,310,101))
+c.showPage()
+
+page(3,'How much depends on cluster choice?','Dissertation Tables 4 and 7, printed pages 24 and 30')
 paragraph(678,'Nine wild-type and seven variant clusters appear in the final-round tables. Only G1, G5 and G6 contain both forms. Each has one wild-type reference. Pairing it with every reported variant in the same orientation yields seven comparisons.')
 put(48,602,'Orientation',10,bold,grey)
 put(145,602,'Variant cluster',10,bold,grey)
@@ -136,7 +159,7 @@ paragraph(217,'Choosing one variant for each orientation gives 2 × 3 × 2 = 12 
 paragraph(128,'The comparisons reuse wild-type references. Treating clusters as independent biological replicates would overstate the evidence. The reported score spreads are retained in the data without assuming they are standard errors.')
 c.showPage()
 
-page(3,'Can the archived files verify the gaps?','Coordinate audit and reconciliation of the dissertation tables')
+page(4,'Can the archived files verify the gaps?','Coordinate audit and reconciliation of the dissertation tables')
 paragraph(678,'I checked 34 numbered coordinate exports from the HD3 and MD3 folders. Eighteen contained the named cofactor atoms. For each reported pair I calculated the shortest distance between those labels across cofactor copies, then searched the corresponding folder for agreement at the precision of the printed table.')
 renderPDF.draw(figures['coverage'],c,48,412)
 put(48,387,'Five compatible values, eleven unresolved',14,bold)

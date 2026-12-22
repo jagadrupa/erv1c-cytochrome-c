@@ -1,0 +1,10 @@
+group,form,contact_report,export,matches,printed_gap_match,angle_deg,porphyrin_deg,terminal_ring_deg
+G1,WT,w_9_3,HD3/9_6.pdb,6,0,23.486,23.684,23.676
+G1,variant,m_9_3,M_HD2/9_3.pdb,17,0,69.408,69.387,68.440
+G2,WT,w_1_7,HD3/1_7.pdb,16,1,84.783,84.803,85.690
+G3,WT,w_2_1,HD3/2_1.pdb,16,1,87.737,87.798,88.583
+G4,WT,w_8_1,HD3/8_1.pdb,11,0,61.800,61.655,62.276
+G5,WT,w_10_1,HD3/10_1.pdb,13,0,28.289,28.224,28.456
+G5,variant,m_10_6,MD3/10_6.pdb,16,0,39.911,39.802,40.399
+G6,WT,w_11_3,HD3/11_3.pdb,16,1,83.734,83.801,84.560
+G6,variant,m_11_10,MD3/11_10.pdb,18,0,60.105,59.906,61.042
