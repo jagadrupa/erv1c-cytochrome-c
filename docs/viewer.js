@@ -9,16 +9,26 @@ const normal=r=>unit(cross(r[1],r[2]));
 const buttons=[...document.querySelectorAll('#modes button')];
 const picks=poses.map((p,i)=>{
  const b=document.createElement('button');
- b.className='pick '+(p.form==='WT'?'':'var');
- b.innerHTML='<span>'+p.group+' '+p.form+'</span><span class="bar"><i style="width:'+p.angles[0]/.9+'%"></i></span><span>'+p.angles[0].toFixed(1)+'°</span>';
- b.onclick=()=>{index=i;select()};$('#list').appendChild(b);return b;
+ const tr=document.createElement('tr');
+ b.className='pick';
+ b.textContent=p.group+' '+p.form;
+ tr.insertCell().appendChild(b);
+ tr.insertCell().textContent=p.angles[0].toFixed(1)+'°';
+ tr.insertCell().textContent=p.compatible?'Yes':'Unresolved';
+ tr.onclick=()=>{index=i;select()};
+ $('#list').appendChild(tr);
+ return b;
 });
 function select(){
- const p=poses[index], a=p.angles[0].toFixed(1), exact=p.compatible;
- $('#active').textContent=p.group+' · '+(p.form==='WT'?'Wild type':'Variant');
- $('#angle').textContent=a+'°';
- $('#detail').innerHTML='<b>'+p.file+'</b><p>'+p.count+' of '+p.count+' contact distances match</p><p>'+(exact?'Printed gap also matches':'Printed gap unresolved')+'</p>'+(index===1?'<div class="note">Earlier export · final pose uncertain</div>':'');
- picks.forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
+ const p=poses[index];
+ $('#detail').innerHTML='<b>'+p.group+' '+(p.form==='WT'?'wild type':'variant')+'</b> &nbsp; '+p.file+
+   '<p>'+p.count+' of '+p.count+' contact distances agree.</p>'+
+   '<p>Alternative plane fits &nbsp; '+p.angles.slice(1).map(a=>a.toFixed(1)+'°').join(' and ')+'</p>'+
+   (index===1?'<div class="note">Earlier export. Final pose uncertain.</div>':'');
+ picks.forEach((b,i)=>{
+   b.setAttribute('aria-pressed',i===index);
+   b.closest('tr').toggleAttribute('data-current',i===index);
+ });
  lines=p.traces.map(trace=>{
   const out=[];
   for(let i=0;i<trace.length-1;i++){
@@ -111,7 +121,7 @@ function draw(){
    const a=project(rings[0][0]),b=project(rings[2][0]);
    ctx.strokeStyle='#456275';ctx.lineWidth=1;ctx.setLineDash([4,5]);ctx.beginPath();ctx.moveTo(...a.slice(0,2));ctx.lineTo(...b.slice(0,2));ctx.stroke();ctx.setLineDash([]);
    [a,b].forEach(([x,y],i)=>{
-     ctx.fillStyle=i?'#912151':'#815100';ctx.font='bold 14px system-ui';ctx.textAlign='center';ctx.fillText(i?'Haem':'FAD',x,y+scale*4+22);
+     ctx.fillStyle=i?'#912151':'#815100';ctx.font='bold 16px "Times New Roman",serif';ctx.textAlign='center';ctx.fillText(i?'Haem':'FAD',x,y+scale*4+22);
    });
  }
 }

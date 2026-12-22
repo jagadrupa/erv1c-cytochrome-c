@@ -4,7 +4,7 @@
 MSc Bioinformatics and Systems Biology, University of Manchester · Research Project 2 (BIOL61280)<br>
 Supervised by Dr Hui Lu and Dr Steve Prince
 
-**[Explore the nine models in 3D](https://jagadrupa.github.io/erv1c-cytochrome-c/)** · [Read the research brief](docs/research_project_2.pdf) · [Inspect the data](data/final_round.csv) · [Review the archive checks](docs/evidence.md)
+**[Explore the nine models in 3D](https://jagadrupa.github.io/erv1c-cytochrome-c/)** · [Full research report (PDF)](https://jagadrupa.github.io/erv1c-cytochrome-c/research_project_2.pdf) · [LaTeX](docs/research_project_2.tex) · [Inspect the data](data/final_round.csv) · [Review the archive checks](docs/evidence.md)
 
 The docking models suggested that the FAD and haem rings often sit almost perpendicular to each other. How much does that conclusion depend on which structures we can recover?
 
@@ -60,7 +60,7 @@ python3 code/analyse.py
 python3 -m unittest discover -s tests -v
 ```
 
-To rebuild the figures and PDF in a virtual environment, run these additional commands.
+The [full report](docs/research_project_2.pdf) uses XeLaTeX (TeX Live with fontspec, adjustbox, titlesec, booktabs and caption) and a locally installed copy of Times New Roman. With those available, rebuild the manuscript and its figures in a virtual environment.
 
 ```sh
 python3 -m venv .venv
@@ -70,8 +70,9 @@ python3 -m venv .venv
 
 | Resource | Purpose |
 |---|---|
-| [Table 8](models.csv) and [original comparison](changes.csv) | Recreate the three dissertation selections |
-| [Tables 4 and 7](data/final_round.csv) and [all seven pairs](data/results/pairs.csv) | Check sensitivity to cluster choice |
+| [Earlier docking records](data/earlier_rounds.csv) | Follow the first two rounds. The invalid negative separation is retained verbatim in the CSV and flagged in the supplement. |
+| [Dissertation Table 8](models.csv) and [original comparison](changes.csv) | Recreate the three dissertation selections |
+| [Dissertation Tables 4 and 7](data/final_round.csv) and [all seven pairs](data/results/pairs.csv) | Check sensitivity to cluster choice |
 | [Twelve combinations](data/results/selections.csv) | Count the shorter gaps under each selection |
 | [Source differences](data/results/discrepancies.csv) | Preserve the conflicting G5 score and G6 atom labels |
 | [Derived archive measurements](data/archive.csv) and [checks](data/results/coordinate_checks.csv) | Repeat the compatibility calculation without access to the private PDB files |

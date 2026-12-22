@@ -1,0 +1,512 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}[Ligatures=TeX]
+\usepackage{graphicx,adjustbox,booktabs,caption,fancyhdr,titlesec,tabularx,array,xcolor,setspace,enumitem}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Cofactor geometry in models of the yeast Erv1C–cytochrome c complex},pdfauthor={Jagadrupa Sahoo},bookmarksnumbered=true}
+\definecolor{navy}{HTML}{214E6B}
+\graphicspath{{../figures/}{../figures/plates/}}
+\setstretch{1.16}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovecaptionskip}{6pt}
+\setlength{\belowcaptionskip}{3pt}
+\setlength{\intextsep}{10pt}
+\captionsetup{font=small,labelfont=bf,justification=raggedright,singlelinecheck=false,labelsep=period}
+\captionsetup[table]{position=top}
+\titleformat{\section}{\Large\bfseries}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{4pt}{7pt}
+\titlespacing*{\subsection}{0pt}{10pt}{3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Erv1C and cytochrome c}
+\fancyhead[R]{\small Jagadrupa Sahoo}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newcommand{\cyt}{cytochrome \textit{c}}
+\newcommand{\er}{Erv1C}
+\newcommand{\urltext}[2]{\href{#1}{\textcolor{navy}{#2}}}
+\newcommand{\viewer}{\urltext{https://jagadrupa.github.io/erv1c-cytochrome-c/}{Interactive structure explorer}}
+\newcommand{\repo}{\urltext{https://github.com/jagadrupa/erv1c-cytochrome-c}{Project repository}}
+\newcommand{\plate}[2]{\includegraphics[width=#1\linewidth]{#2.png}}
+\newcommand{\plot}[2]{\includegraphics[width=#1\linewidth]{#2.pdf}}
+\newcommand{\topcrop}[3]{\adjustbox{trim=0 {#2\height} 0 0,clip,width=#1\linewidth}{\includegraphics{#3.png}}}
+\newenvironment{fig}{\par\medskip\begin{minipage}{\linewidth}\centering\captionsetup{type=figure}}{\end{minipage}\par\medskip}
+\newenvironment{tbl}{\par\medskip\begin{minipage}{\linewidth}\centering\captionsetup{type=table}\small\renewcommand{\arraystretch}{1.13}}{\end{minipage}\par\medskip}
+\newcommand{\tabnote}[1]{\par\smallskip{\raggedright\small #1\par}}
+\newcommand{\unnum}[1]{\phantomsection\addcontentsline{toc}{section}{#1}\section*{#1}}
+\newcommand{\doi}[1]{\urltext{https://doi.org/#1}{doi:\,#1}}
+\newcommand{\pdb}[1]{\urltext{https://www.rcsb.org/structure/#1}{#1}}
+\raggedbottom
+\makeatletter
+\newcommand{\rows}[1]{\@@input #1.tex }
+\makeatother
+\begin{document}
+\begin{titlepage}\centering
+\vspace*{5mm}
+{\Large The University of Manchester\par}
+Faculty of Biology, Medicine and Health\\
+School of Biological Sciences
+\vspace{19mm}
+
+\rule{\linewidth}{.65pt}\par\vspace{5mm}
+{\fontsize{24}{28}\selectfont\bfseries Cofactor geometry in models of the\\[3pt] yeast Erv1C–cytochrome \textit{c} complex\par}
+\vspace{4mm}
+{\large Effects of active-site substitution and docking-cluster selection\\on flavin–haem separation and orientation\par}
+\vspace{5mm}\rule{\linewidth}{.65pt}
+\vspace{20mm}
+
+{\Large\bfseries Jagadrupa Sahoo\par}
+\vspace{8mm}
+{\large MSc Bioinformatics and Systems Biology\par}
+Research Project 2 \enspace (BIOL61280)
+\vspace{14mm}
+
+{\large\itshape Project supervisors\par}
+{\large Dr Hui Lu and Dr Steve Prince\par}
+\vfill
+{\small Research report \enspace / \enspace Structural bioinformatics\par}
+\viewer\qquad\repo
+\vspace*{10mm}
+\end{titlepage}
+\pagenumbering{roman}
+\unnum{Abstract}
+In the mitochondrial disulphide relay of \textit{Saccharomyces cerevisiae}, the flavoprotein Erv1 can transfer electrons to \cyt. A structural question follows. If an active-site substitution changes the predicted interaction between the proteins, does it also bring their redox cofactors closer together?
+
+The C-terminal domain of Erv1 (Erv1C) was modelled as a dimer in complex with \cyt. The wild-type CNWC motif was compared with a CEEC variant. A template-based screen yielded 12 starting arrangements from 32 placements. Three rounds of HADDOCK modelling retained nine wild-type and seven variant clusters. Only three orientation groups contained both forms. The comparison included all seven within-group pairings, alongside the three originally selected pairs. Archived structures were identified independently through interfacial contact distances. Least-squares planes fitted to the flavin and haem rings provided a direct measure of their relative orientation.
+
+The variant had a lower docking score in all seven comparisons. Its reported cofactor gap shortened in three and lengthened in four. Four of the 12 possible cluster selections retained the original pattern of shortening in two groups. Each of nine contact reports matched one candidate among 20 coordinate exports, accounting for 129 heavy-atom distances. The acute angles across these nine models ranged from 23.5° to 87.7°. The three models that also reproduced their selected cofactor gaps occupied the narrow interval from 83.7° to 87.7°. All three were wild type.
+
+The direction of the score difference was consistent across the retained models. The direction of the distance change depended on cluster choice. The apparent prevalence of perpendicular ring planes also depended on which structures could be verified. These constraints limit what the models can establish about cytochrome \textit{c} reductase activity.
+
+\medskip
+\textit{Keywords}\quad Erv1C, cytochrome \textit{c}, mitochondrial disulphide relay, protein docking, FAD, haem, electron transfer
+\begin{center}
+\includegraphics[width=.98\linewidth]{ring_profiles.pdf}\par
+{\small FAD (gold) and haem (magenta) shown edge-on at a common origin. Only the inclination is represented. WT, wild type. Var., variant.}
+\end{center}
+\vfill
+\textbf{Scope of the report.} This manuscript integrates the MSc docking study with comparative calculations on its tables and archived structures. The additional calculations use existing model files. No further docking runs or enzyme assays were performed. The supervision credit refers to the MSc project.
+\clearpage
+{\small\setstretch{.93}\setlength{\parskip}{0pt}\tableofcontents}
+\clearpage
+{\setstretch{1.01}\setlength{\parskip}{0pt}\listoffigures\medskip\listoftables}
+\clearpage
+\pagenumbering{arabic}
+\section{Introduction}
+\subsection{Electron transfer in the mitochondrial intermembrane space}
+Import and folding are coupled for a subset of proteins in the mitochondrial intermembrane space. Mia40 introduces disulphide bonds into incoming substrates. The reaction reduces Mia40, which must be reoxidised before it can accept electrons from further substrates. In yeast, Erv1 provides that route back to the oxidised state \cite{tang,erv}.
+
+Erv1 is a homodimer. Its N-terminal region carries a shuttle disulphide, while its C-terminal catalytic domain binds flavin adenine dinucleotide (FAD). The arrangement of the two subunits permits electron transfer between the shuttle region of one subunit and the catalytic domain of the other \cite{erv}. In the reduced enzyme, electrons can pass to molecular oxygen or to the haem group of \cyt. Reconstituted kinetic studies show that the identity of the electron donor and acceptor matters when interpreting this reaction \cite{tang}.
+
+\begin{fig}
+\plate{.89}{001}
+\caption[Organisation of yeast Erv1 and human ALR]{\textbf{Organisation of yeast Erv1 and human ALR.} The upper diagram shows yeast Erv1. The middle and lower diagrams show long and short forms of human augmenter of liver regeneration (ALR). The catalytic region lies next to the FAD-binding site. Residue numbering follows each protein.}
+\end{fig}
+
+\subsection{The catalytic domain as a structural model}
+The catalytic CXXC motif places two variable residues between the cysteines. In yeast Erv1 these residues are asparagine and tryptophan. The corresponding positions in human ALR contain two glutamates. Replacing the intervening residues in the yeast domain permits a comparison on a common protein scaffold. The variant preserves the surrounding yeast sequence.
+
+The isolated C-terminal domain also defines the limits of the structural question. Its geometry can describe a possible encounter with \cyt. The sequence of reactions from substrate oxidation through Mia40 and the shuttle disulphide lies outside the model.
+\clearpage
+\subsection{A transient encounter between two redox proteins}
+A complex that transfers electrons can be difficult to capture as a single bound structure. Solution NMR work on yeast Erv1 and \cyt{} found a functioning electron-transfer system without a detectable stable complex. The authors proposed that brief encounters over a broad surface could account for the observations \cite{collision}. This interpretation gives a reason to consider several docking solutions within the same orientation.
+
+\begin{fig}
+\begin{minipage}[c]{.50\linewidth}\centering\includegraphics[height=59mm]{003.png}\\\textbf{A}\quad FAD\end{minipage}%
+\begin{minipage}[c]{.46\linewidth}\centering\includegraphics[height=55mm]{004.png}\\\textbf{B}\quad Haem\end{minipage}
+\caption[Flavin and haem ring systems]{\textbf{Flavin and haem ring systems.} The isoalloxazine portion of FAD and the tetrapyrrole portion of haem define the two conjugated systems used to describe the cofactor geometry. The chemical drawings are schematic. Protein attachments and the axial ligands of haem are omitted.}
+\end{fig}
+
+Two properties of an encounter can be measured separately. The first is the distance between named atoms on the exposed conjugated ring systems. The second is the angle between the planes of the rings. Two planes can rotate relative to one another without a corresponding change in their closest separation. Neither measurement alone describes the electronic coupling between donor and acceptor.
+
+\subsection{Study questions}
+The first question was whether the CEEC substitution changed the docking score, predicted binding free energy and reported cofactor separation in a common direction. The second was whether the result survived a change of cluster within the same orientation. The third concerned the interpretation of the structural images. When the rings appear perpendicular in a projection, how close is their three-dimensional angle to 90°?
+
+The original cluster choices provide a defined starting comparison. The other retained clusters show which findings depend on that choice. Independent checks of contact distances and cofactor labels then establish how closely the available coordinates can be tied to the printed results.
+\clearpage
+\section{Materials and methods}
+\subsection{Structural inputs and model construction}
+The structural inputs were the FAD-binding domain of yeast Erv1 (PDB \pdb{4E0H}) and yeast iso-1-\cyt{} (PDB \pdb{1YCC}). Yeast flavohaemoglobin (PDB \pdb{4G1V}) supplied a reference geometry in which a flavin and haem occur together \cite{erv,cytstructure,template}. The 10.503 Å separation recorded for the reference was used to position the cofactors initially. A limitation of this choice is that an intraprotein cofactor arrangement constrains the starting positions of two separate proteins.
+
+A crystallographic symmetry mate of the Erv1C monomer was generated in PyMOL to form the dimer. One subunit provided the reference flavin for initial superposition. Both subunits were retained for the steric screen. The second Erv1C subunit received a residue-number offset of 1,000 in the combined docking chain. This accounts for the two numbering ranges in the coordinate files.
+
+\begin{fig}
+\plate{.47}{009}\hfill\plate{.49}{010}
+\caption[Starting orientations of the two cofactors]{\textbf{Starting orientations.} Left, four placements of the flavin ring system. Right, eight placements of the haem ring. Rotation within the plane and inversion of the displayed face generate different placements of the protein around the reference cofactor. The 32 combinations are starting hypotheses.}
+\end{fig}
+
+\subsection{Steric and distance screens}
+ChimeraX was used to superpose the isoalloxazine and tetrapyrrole systems on the template \cite{chimera}. Two in-plane flavin orientations and their opposite faces gave four placements. Four in-plane rotations of haem and their opposite faces gave eight. The Cartesian product of the two sets gave 32 starting arrangements.
+
+The initial screen considered steric overlap, the separation of conjugated atoms and the position of the second Erv1C subunit. The distance criterion of less than 14 Å follows a common structural estimate for biological electron tunnelling \cite{page}. It served as a screening convention. No electron-transfer rate was inferred from the cut-off. The archive describes the steric decision qualitatively and does not specify a single clash-count threshold that reproduces every acceptance decision.
+\clearpage
+\subsection{Sequence comparison and active-site model}
+The yeast and human sequences were compared using a global alignment with EMBOSS Needle. The sequence records were UniProt P27882 and P55789. The two internal positions of the yeast CNWC motif were represented as glutamates in the variant. The cysteines and the rest of the yeast scaffold were retained. The model was prepared in PyMOL before the two forms underwent the same sequence of docking and assessment steps.
+
+\begin{fig}
+\plate{.81}{026}\par\medskip
+\topcrop{.91}{.395}{027}
+\caption[Alignment and structural context of the CXXC motif]{\textbf{Alignment and structural context of the CXXC motif.} The aligned segment shows the two internal positions of the motif. The paired views below show the wild-type side chains (left) and the modelled substitution (right), circled in yellow. The sequence gives Asn at position 131, consistent with the archived wild-type coordinates.}
+\end{fig}
+
+\subsection{Docking and refinement}
+The interface defined by each retained starting geometry supplied contact restraints for HADDOCK 2.4 \cite{haddock}. ChimeraX contact assignments were used to identify residues on the facing surfaces. The first round used ambiguous interaction restraints and the server defaults recorded in the project. Four leading clusters per starting arrangement were assessed. Candidates were screened by cofactor separation and carried into the next stage within their orientation group.
+
+The contact list was revised after the first round and used in a second docking calculation. Side-chain conformations were then reassigned with SCWRL4 \cite{scwrl}. The contacts obtained after this step guided the third round. Each round therefore depended on the preceding models. Repeated recovery of a contact across these rounds cannot be treated as independent experimental support.
+
+\clearpage
+\subsection{Scores, contacts and cluster selection}
+HADDOCK scores were retained in their original units. The reported ± terms describe the spread recorded by the server. They were not used as standard errors. PRODIGY supplied estimates of binding free energy from the protein interface \cite{prodigy}. Copies prepared for that calculation omitted non-standard components, including the cofactors. Only cofactor-bearing exports could support direct measurements of flavin–haem geometry.
+
+The assessment considered docking score, cofactor separation and predicted binding free energy together. These criteria did not have a recorded numerical weighting. The selected rows were therefore identified from the original table markings. The supplementary tables retain the records from the earlier rounds. Figure~\ref{workflow} gives the original sequence of calculations.
+
+PyMOL surface views and APBS electrostatic maps were used for visual inspection. Interfacial residue lists and the PPCheck reports provided complementary descriptions of the two facing surfaces \cite{ppcheck}. Contact types were interpreted as predictions conditional on the coordinates. They were not added together as an independent estimate of affinity.
+
+\subsection{Paired comparisons and sensitivity to cluster choice}
+Each final-round entry was identified by orientation group, protein form and cluster number. An orientation could enter the paired analysis only if both forms survived. For each metric the wild-type value was subtracted from the variant value. A negative change in distance consequently represents a shorter gap. The cluster numbers identify local docking solutions and do not supply a correspondence between different forms.
+
+Each shared group contained one wild-type reference. Every retained variant within that group was compared to this reference. To assess the effect of selecting one cluster per group, every possible combination of these choices was enumerated. The number of groups with a shorter gap was counted for each combination. The alternatives were not weighted by predicted score, energy or estimated occupancy.
+
+\subsection{Reconciling the numerical records}
+The complete final-round tables supply the seven comparisons. The shorter summary table supplies a separate check on the three original selections. Where the source tables disagree, both entries are retained and their effect on the interpretation is reported. The comparisons use printed values at the precision given. Archived coordinates were checked independently without changing the table entries to improve agreement.
+
+All inferential units here are computational models. The same wild-type model contributes to several pairings, and the same cluster can appear in several selections. The analysis reports differences and ranges without treating these observations as independent biological replicates.
+\clearpage
+\subsection{Identifying archived contact models}
+The coordinate archive and the contact reports record different aspects of the calculation. A filename can identify a docking run without identifying the structure supplied to the contact server. To test correspondence, heavy-atom distances were extracted from nine PPCheck reports. Eligible entries named an atom, residue number and chain on each partner and included a numerical distance. Hydrogen labels were excluded because their naming varied across exports.
+
+The candidate set contained nine numbered cofactor-bearing HD3 files, nine numbered MD3 files and two earlier exports. One earlier export bore the explicit wild-type G1 label. The other was examined after the numbered G1 variant failed to reproduce its contact report. This expansion makes the search retrospective. For each report the same labelled atom pairs were checked in all 20 files. A pair counted as a match when its Euclidean distance agreed to within 0.005 Å, half the reporting unit. A complete match required every eligible distance to agree.
+
+\subsection{Cofactor distance verification}
+An independent screen used the 34 numbered HD3 and MD3 exports, including files that lacked cofactors. Distances were calculated for the FAD and haem atom labels in each printed row. Where the same atom label occurred on both copies of FAD, the smaller distance was retained. A file was compatible if its value lay within 0.0005 Å of the printed gap. Empty coordinates were treated as unavailable. No alternative atom name was substituted for an unresolved label.
+
+The strict criterion tests transcription at the precision of the table. It is not a physical uncertainty bound. Two checks were recorded separately: agreement anywhere in the corresponding numbered folder and agreement in the specific contact-matched file for the selected cluster.
+
+\subsection{Orientation of the ring planes}
+For each structure the nearer flavin was identified by the distance from its isoalloxazine centroid to the centroid of the four haem nitrogens. Coordinates for the 14 atoms of the isoalloxazine ring system and the four haem nitrogens were centred separately. The unit right singular vector associated with the smallest singular value of each coordinate matrix gave the normal to its least-squares plane.
+
+\begin{center}
+\textit{θ} = arccos\,|\,\textbf{n}\textsubscript{FAD} · \textbf{n}\textsubscript{haem}\,|
+\end{center}
+The absolute dot product removes the arbitrary sign of the normals. Parallel planes give 0° and perpendicular planes give 90°. Sensitivity was assessed by replacing one fit at a time with the full haem macrocycle or the terminal six-membered flavin ring adjacent to C2. The calculations used full coordinate precision before any display smoothing.
+\clearpage
+\section{Results}
+\subsection{From starting geometries to shared orientations}
+Twelve of the 32 template placements passed the initial assessment. Their recorded gaps ranged from 10.453 to 11.643 Å. The retained set included placements in which \cyt{} contacted both Erv1C subunits and placements in which only one subunit faced its partner. The second subunit could therefore change the steric assessment even when the reference flavin and haem remained in the same relative position.
+
+\begin{fig}
+\plate{.463}{012}\hspace{3mm}\plate{.463}{013}\\[2pt]
+\plate{.463}{014}\hspace{3mm}\plate{.463}{015}
+\caption[Steric overlap and subunit contacts]{\textbf{Steric overlap and subunit contacts.} Top left and right, examples of low and high steric overlap. Yellow marks clashes. Bottom left and right, surface views of placements with both Erv1C subunits or one subunit contacting \cyt. The two Erv1C subunits are pink and cyan in these original views.}
+\end{fig}
+\begin{tbl}
+\caption[Retention across docking rounds]{\textbf{Retention across docking rounds.} Counts refer to candidate clusters within a form, except for the initial placements.}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule Stage & Wild type & Variant\\\midrule
+Starting placements retained & 12 & 12\\
+First-round clusters examined &48&48\\
+First-round clusters retained &14&18\\
+Second-round clusters retained &10&9\\
+Third-round clusters retained &9&7\\
+Representatives selected by orientation &6&3\\\bottomrule
+\end{tabular*}
+\end{tbl}
+
+After the third round, G2, G3 and G4 contained only wild-type clusters. G1, G5 and G6 retained both forms. The number of surviving variant clusters in these three groups was two, three and two, respectively.
+\clearpage
+\subsection{Wild-type docking models}
+The six wild-type representatives spanned a range of relative protein orientations. The G2 representative had a reported gap of 7.685 Å, the shortest of the six. G4 had the most negative score (−96.0) and the most negative predicted binding free energy (−10.5 kcal/mol). These extrema belonged to different models. None of the three corresponding quantities by itself identifies a unique structure.
+
+\begin{fig}
+\plate{.845}{024}\par
+\topcrop{.965}{.34}{025}
+\caption[Six selected wild-type structures]{\textbf{Six selected wild-type structures.} The upper, middle and lower rows show G1–G2, G3–G4 and G5–G6, respectively. In these archival panels the two Erv1C subunits are pink and blue, \cyt{} is cyan, FAD is yellow and haem is white. The original panel codes are preserved. The G4 cluster label is inconsistent across the original records and is discussed in the supplementary notes.}
+\end{fig}
+\clearpage
+\subsection{Variant docking models}
+Only G1, G5 and G6 supplied variant representatives. Within G1 the two reported gaps differed by 3.160 Å. Within G6 the difference was 4.913 Å. For each group the originally selected cluster also had the shortest gap among the retained variants. The selected comparison therefore describes the most compact surviving variant in each group.
+
+\begin{fig}
+\topcrop{.89}{.215}{031}
+\caption[Selected variant structures]{\textbf{Selected variant structures.} G1 cluster 3 and G5 cluster 6 appear in the upper row. G6 cluster 10 appears below. The colour convention follows the wild-type plate. Each view is a rendering from the project archive. The contact-based reconstruction is evaluated independently in Section~\ref{contacts}.}
+\end{fig}
+
+\begin{tbl}
+\caption[Reported measurements for the six paired representatives]{\textbf{Paired representatives in the original comparison.} The reported atom pair is given in FAD / haem order. Predicted ΔG is in kcal/mol.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllrrlr@{}}
+\toprule Group&Form&Cluster&Score&Gap (Å)&Atoms&ΔG\\\midrule
+\rows{matched}
+\bottomrule\end{tabular*}
+\tabnote{The original comparison reports −67.5 for G5 wild type. The full cluster table gives −67.8. For the G6 variant, the atom labels differ between the tables at the same reported distance.}
+\end{tbl}
+\clearpage
+\subsection{Docking scores and cofactor separation}
+The three selected variants had more negative docking scores than the corresponding wild-type structures. G1 and G5 gaps shortened by 1.885 and 2.702 Å, respectively. In G6 the gap increased by 0.493 Å despite a 9.8-unit decrease in the docking score. The G6 comparison thus separated a favourable change in the score from a shorter gap even before alternative clusters were considered.
+
+\begin{fig}
+\plot{.96}{pair_changes}
+\caption[Paired changes in score and cofactor gap]{\textbf{Paired changes across all seven comparisons.} Each row compares one variant cluster with its group's wild-type reference. Filled circles denote the original selections. Open circles denote alternatives. Left of zero indicates a lower score or shorter gap. The two axes have different units.}
+\end{fig}
+
+\begin{tbl}
+\caption[All within-group differences]{\textbf{All within-group differences.} Entries are variant minus wild type. An asterisk marks the originally selected variant cluster. ΔΔG is the difference in predicted binding free energy.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule Group&WT cluster&Variant cluster&Score change&Gap (Å)&ΔΔG (kcal/mol)\\\midrule
+\rows{comparisons}
+\bottomrule\end{tabular*}
+\end{tbl}
+
+Every score difference was negative, ranging from −10.2 to −4.8. Among the seven predicted binding-energy differences, five were negative, one was zero at the reporting precision and one was positive. The predicted energies and docking scores describe different functions of the same structural models. Agreement between them does not constitute a second experimental observation.
+\clearpage
+\subsection{Dependence on the choice of cluster}
+G1 illustrates the effect of selection particularly clearly. Substituting variant cluster 6 for cluster 3 changes the gap from 9.164 to 12.324 Å. Relative to the 11.049 Å wild-type reference, the direction changes from shortening to lengthening. The score remains lower in both comparisons. G5 also contains a reversal. Two of its three variants have shorter gaps, while cluster 5 has a longer gap. Both G6 variants have longer gaps.
+
+\begin{fig}
+\plot{.92}{choice_counts}
+\caption[Enumeration of the twelve possible selections]{\textbf{One variant per shared orientation.} The two options for G1, three for G5 and two for G6 produce 12 combinations. The highlighted bar corresponds to the original count of two shorter gaps. No combination shortens all three gaps.}
+\end{fig}
+
+The original outcome occurred in four combinations. These require the shorter G1 model and either of the two shorter G5 models. Either G6 model can complete the choice. The six combinations with exactly one shorter gap and the two with no shortening account for the remainder. These counts describe the finite set of retained clusters. A probability distribution over encounters in solution would require information that the docking outputs do not provide.
+
+\subsection{Which atoms define the gap?}
+A change in the closest labelled atom pair can accompany a change in distance. G5, for example, uses C2/C3C in the wild type and N3/C2D in the selected variant. A difference between these reported gaps need not describe motion of the same two atoms.
+
+\begin{fig}
+\topcrop{.86}{.277}{033}
+\caption[Two projected views of the cofactor interface]{\textbf{Two views of the cofactor interface.} The original images illustrate the relationship between the exposed haem edge and the flavin ring. Their projected shapes motivated a direct three-dimensional fit of the ring planes.}
+\end{fig}
+\clearpage
+\subsection{Interface contacts and recovery of model identities}\label{contacts}
+The stored interface maps show contacts on both Erv1C subunits. A residue highlighted in several poses can meet different partners as \cyt{} turns. For this reason, contact identity was assessed at the atom-pair level. The nine archived reports supplied between six and 18 eligible distance entries each. Taken together, all 129 entries could be assigned to compatible files.
+
+\begin{fig}
+\plot{.99}{contact_matrix}
+\caption[Agreement between contact reports and coordinate files]{\textbf{Agreement between reports and candidate files.} Rows are PPCheck reports and columns are cofactor-bearing exports. Numbers count heavy-atom distances reproduced at the printed precision. Dark squares indicate complete agreement. Blank cells indicate zero agreements. Columns are ordered to place the complete matches first.}
+\end{fig}
+
+Each report had exactly one complete match among the 20 candidates. The distinction between the reports and the candidate pool is important. An unexamined copy of a structure, or a copy stripped of its cofactors, could reproduce the same interface distances. The matches identify compatible geometry within the inspected set.
+
+\textbf{The G1 variant.} The file from the earlier M\_HD2 folder reproduced all 17 eligible distances in the variant G1 report. Its C2/C3D distance was 9.22532 Å, which rounds to the second-round value of 9.225 Å. The third-round table instead lists 9.164 Å for C2/C3C. The contact match and the earlier gap place this model in the second-round comparison. They do not authenticate a final-round pose.
+
+\textbf{The G1 wild type.} The contact report labelled w\_9\_3 agreed at all six distances with the file HD3/9\_6.pdb. The measured C2/C3D distance of 11.04862 Å agrees numerically with the printed 11.049 Å after rounding. The table names C2/C3C. This case was kept unresolved under the strict label check.
+
+
+\clearpage
+\subsection{Which distances can be reproduced?}
+Of the 34 numbered coordinate exports, 18 contained the named cofactor atoms. The other 16 could not support a gap calculation. The archive included protein-only files, consistent with the separate preparation of structures for interface calculations. Nine measurable files remained in each collection.
+
+\begin{fig}
+\plot{.98}{gap_coverage}
+\caption[Coordinate checks for all final-round entries]{\textbf{Compatibility of printed measurements with the archive.} Each tile identifies an orientation and cluster, separated by a point. Dark tiles indicate a numerical match for the named pair in a cofactor-bearing file in the corresponding folder. A pale tile denotes an unresolved comparison.}
+\end{fig}
+
+Five of the 16 final-round measurements could be reproduced using the reported atom labels. The compatible wild-type entries were G2 clusters 7 and 11, G3 cluster 1 and G6 cluster 3. Variant G5 cluster 1 also matched. Two of these five entries, wild-type G2 cluster 11 and variant G5 cluster 1, were alternatives to the selected clusters.
+
+\begin{tbl}
+\caption[Compatible coordinate exports]{\textbf{Compatible coordinate exports.} The extra decimal places show the comparison with the rounded table, rather than the physical precision of the structures.}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lllrll@{}}
+\toprule Group&Form&Export&Printed (Å)&File (Å)&Selected\\\midrule
+G2 & WT & HD3/1\_7 & 7.685 & 7.6847 & Yes\\
+G2 & WT & HD3/1\_11 & 8.844 & 8.8440 & No\\
+G3 & WT & HD3/2\_1 & 8.143 & 8.1429 & Yes\\
+G5 & Variant & MD3/10\_1 & 9.800 & 9.8004 & No\\
+G6 & WT & HD3/11\_3 & 8.173 & 8.1725 & Yes\\
+\bottomrule\end{tabular*}
+\end{tbl}
+
+The denominator changes when the question concerns both forms of the same selected orientation. Of the six entries in that paired comparison, only wild-type G6 was compatible. Neither G2 nor G3 had a retained variant. Thus no complete selected wild-type and variant pair could be verified against both sets of recorded cofactor measurements.
+
+This places a limit on the next analysis. The contact reports identify structures whose geometry can be measured. Their angles can be compared descriptively, but an angle should not be combined with a final-round gap as if both values necessarily came from the same coordinates.
+\clearpage
+\subsection{Ring orientations in the recovered complexes}
+The smallest acute angle between the planes was 23.5° in the G1 wild-type model. The largest was 87.7° in the G3 wild-type model. G5 illustrates the distinction between proximity and orientation. Neither contact-matched G5 structure approached a right angle, although this group supplied the largest reported shortening in the original comparison.
+
+\begin{fig}
+\plot{.89}{angle_plot}
+\caption[Angles in the nine contact-matched structures]{\textbf{Angles between the fitted flavin and haem planes.} Filled circles identify a contact match that also reproduced the selected gap using the reported labels. Open circles identify an unresolved gap. The scale runs from parallel (0°) to perpendicular (90°).}
+\end{fig}
+
+\begin{tbl}
+\caption[Dependence of fitted angles on atom selection]{\textbf{Sensitivity to the definition of the plane.} Angles in degrees. The last two columns replace the four haem nitrogens with the macrocycle or the full flavin system with its terminal ring, respectively.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllrrrr@{}}
+\toprule Group&Form&Export&Contacts&Primary&Haem&Flavin\\\midrule
+\rows{ringfits}
+\bottomrule\end{tabular*}
+\tabnote{The contact count gives the number of eligible distance records from the corresponding report. The M\_HD2 entry is the earlier G1 export. Three decimal places are retained for computational comparisons.}
+\end{tbl}
+\clearpage
+\subsection{Sensitivity to model recovery}
+Changing the definition of the ring plane had little effect on the nine estimates. The largest absolute change was 0.968°, for the G1 variant when the terminal flavin ring replaced the full system. By comparison, the difference between the largest and smallest primary angles was 64.251°. Excluding the earlier G1 variant left both endpoints unchanged.
+
+The three structures supported by both a contact match and a selected gap match were wild-type G2, G3 and G6. They had the three largest angles, from 83.7° to 87.7°. The other six contact-matched exports covered 23.5° to 69.4°. Recovery by the more restrictive check therefore selected a narrow part of the observed angular range.
+
+\begin{fig}
+\plot{.95}{all_angles}
+\caption[Ring angles in the broader coordinate archive]{\textbf{Ring angles in the 18 numbered cofactor-bearing files.} Each point is a file. Small vertical offsets separate overlapping points. Black ticks indicate the median within each folder. These files include alternatives to the structures selected for the contact analysis.}
+\end{fig}
+
+The nine numbered HD3 files covered 23.5° to 87.7°. The nine numbered MD3 files covered 26.8° to 80.5°. This broader comparison does not require the contact reports to be assigned to orientation groups. It shows that the spread of angles persists when selection by contact-report availability is removed. It does not remove selection during docking, refinement or archiving.
+
+\subsection{Reading the structures alongside the data}
+The \viewer{} displays the nine contact-matched models. The complex view places the two Erv1C subunits around \cyt. The ring-plane view identifies the nearer FAD and haem. In the edge-on view the camera looks along the intersection direction of the fitted planes. Each disc then projects to a line, allowing the angle to be read without foreshortening from an arbitrary view.
+
+For example, the G3 wild-type model and the G1 wild-type model differ by more than 64°. Their ring inclinations are readily distinguishable in the edge-on view. The displayed alpha-carbon traces are smoothed for legibility. The tabulated angles were calculated from the original atom coordinates before the display traces were generated.
+\clearpage
+\section{Discussion}
+\subsection{What does a lower score establish?}
+The score comparison is the most consistent observation in the retained docking set. The CEEC variant scored lower than the corresponding wild-type reference for all seven within-group comparisons. The gap changed in opposite directions in G1 and G5 depending on cluster choice. The case of G6 is particularly informative because neither of its two variants had a shorter gap.
+
+The score and the gap describe different parts of the structure. HADDOCK evaluates the complex using several contributions, including interactions across the protein surfaces and restraint terms \cite{haddock}. In contrast, the reported gap uses a single labelled atom from each cofactor. A rigid-body change can improve the fit of part of the protein interface while the two labelled atoms move farther apart. The docking records establish that the metrics can diverge. They do not identify which energy term caused a difference.
+
+The binding estimates require a similar qualification. PRODIGY uses contacts and surface properties \cite{prodigy}, and the submitted protein-only structures omitted the cofactors. The predicted values can help describe how the modelled surfaces fit. They do not quantify the transfer of an electron between the cofactors. The energy changes in the original selections range from −0.1 to −1.0 kcal/mol. Without independent measurements or calibrated errors for these complexes, a difference of this size cannot establish a change in experimental affinity.
+
+\subsection{What does an encounter look like?}
+The historical structural panels suggested that the two rings were often perpendicular. Direct fits support this description for several wild-type structures, most clearly G2, G3 and G6. They also reveal oblique configurations. The distribution is especially sensitive to the requirement that a structure reproduce both the recorded contact pattern and the labelled gap.
+
+There is a physical reason to resist assigning a single representative structure to the reaction. Solution measurements support a transient encounter between yeast Erv1 and \cyt{} \cite{collision}. An ensemble of relative orientations is compatible with that interpretation. The present models do not provide occupancies or encounter lifetimes, however. A collection of accepted docking solutions could also cover several angles because the original template gave rise to multiple distinct placements.
+
+The distinction matters for the interpretation of a projected molecular image. A particular viewing direction can make one ring appear edge-on even when the two fitted planes are oblique. The angle calculation removes the choice of camera. It leaves the much larger uncertainty about which structural model belongs to the reported observation.
+\clearpage
+\subsection{Experimental context and limits of inference}
+Independent biochemical measurements provide context for the structural comparison. In a Manchester doctoral study, Tang reported lower \cyt{} reductase activity for the CEEC form of the yeast catalytic domain than for its wild-type counterpart under the conditions of that assay \cite{thesis}. The result is relevant precisely because the retained variant docking scores here all moved in the favourable direction. A score-based interpretation alone would give no reason to expect the lower activity.
+
+The two observations can coexist. The kinetic assay measures turnover through a reaction sequence. A docked complex represents one possible relative placement of two proteins. Productive transfer also depends on the state of the cofactors, the electronic coupling and the time spent in a competent geometry. None of these properties can be estimated from the selected docking scores alone. A structural explanation for the activity difference remains open.
+
+\subsection{Limitations and remaining evidence}
+Three limitations bear directly on the comparison. First, the initial set was constructed around the two cofactors of a flavohaemoglobin template. The accepted states are conditional on that choice and on the subsequent distance filter. Second, clusters within the same orientation shared information across rounds. Counting a favourable score seven times does not amount to seven independent demonstrations of a substitution effect. Third, the final cofactor gaps could not be fully linked to the paired models.
+
+The most informative missing record is the original model member associated with each measurement, including the chain, cofactor copy and atom selection. The G1 variant shows how a plausible contact match can identify an earlier calculation. Recovering a full set of member identifiers would permit the within-cluster variation to be compared with the between-orientation differences. The current analysis cannot partition those sources of variation.
+
+\section{Conclusion}
+In the retained Erv1C–\cyt{} models, the CEEC variant consistently had a lower docking score. The separation of the flavin and haem edges shortened in three of seven comparisons. The evidence for a near-perpendicular orientation was strongest in a restricted subset of wild-type structures whose printed gaps could also be reproduced.
+
+The broad range of ring orientations survived two changes to the plane definition and the exclusion of the earlier variant model. A single projected pose therefore gives an incomplete picture of the archive. The models support a comparison of plausible geometries, while the relationship between those geometries and catalytic turnover remains unresolved.
+\clearpage
+\unnum{Data and code availability}
+The \repo{} contains the transcribed final-round tables, paired differences, contact agreement counts, angular measurements, analysis scripts and manuscript source. The \viewer{} uses reduced backbone traces and fitted plane vectors. The public data comprise derived measurements and selected project illustrations. Full laboratory coordinates and the original dissertation remain in the project archive.
+
+The public tables permit recalculation of the paired comparisons and the enumeration of cluster choices. They also permit checks of the stored plane normals against the reported angles. Recomputing the individual atom distances and fitting planes from the original structures requires the corresponding coordinate files. The archive checks and public calculations are documented separately in the repository.
+
+\unnum{Acknowledgements}
+Dr Hui Lu and Dr Steve Prince supervised the MSc project at the University of Manchester. The underlying docking study and archived figures form the basis of the structural comparisons presented here.
+
+\begingroup\small\setstretch{1.01}
+\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{12}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{tang} Tang X, Ang SK, Ceh-Pavia E, Heyes DJ, Lu H. Kinetic characterisation of Erv1, a key component for protein import and folding in yeast mitochondria. \textit{FEBS J.} 287, 1220–1231. \doi{10.1111/febs.15077}.
+\bibitem{erv} Protein Data Bank. Crystal structure of the FAD-binding domain of Erv1 from \textit{Saccharomyces cerevisiae}. \doi{10.2210/pdb4E0H/pdb}.
+\bibitem{collision} Peker E, Erdogan AJ, Volkov AN, Riemer J. Erv1 and cytochrome c mediate rapid electron transfer via a collision-type interaction. \textit{J Mol Biol.} 433, 167045. \doi{10.1016/j.jmb.2021.167045}.
+\bibitem{cytstructure} Protein Data Bank. High-resolution refinement of yeast iso-1-cytochrome c and comparisons with other eukaryotic cytochromes c. \doi{10.2210/pdb1YCC/pdb}.
+\bibitem{template} Protein Data Bank. X-ray structure of yeast flavohemoglobin. \doi{10.2210/pdb4G1V/pdb}.
+\bibitem{chimera} Pettersen EF et al. UCSF ChimeraX: structure visualization for researchers, educators, and developers. \textit{Protein Sci.} 30, 70–82. \doi{10.1002/pro.3943}.
+\bibitem{page} Page CC, Moser CC, Chen X, Dutton PL. Natural engineering principles of electron tunnelling in biological oxidation–reduction. \textit{Nature} 402, 47–52. \urltext{https://pubmed.ncbi.nlm.nih.gov/10573417/}{PMID 10573417}.
+\bibitem{haddock} de Vries SJ, van Dijk M, Bonvin AMJJ. The HADDOCK web server for data-driven biomolecular docking. \textit{Nat Protoc.} 5, 883–897. \doi{10.1038/nprot.2010.32}.
+\bibitem{scwrl} Krivov GG, Shapovalov MV, Dunbrack RL Jr. Improved prediction of protein side-chain conformations with SCWRL4. \textit{Proteins} 77, 778–795. \doi{10.1002/prot.22488}.
+\bibitem{prodigy} Xue LC et al. PRODIGY: a web server for predicting the binding affinity of protein–protein complexes. \textit{Bioinformatics} 32, 3676–3678. \doi{10.1093/bioinformatics/btw514}.
+\bibitem{ppcheck} Sukhwal A, Sowdhamini R. PPCheck: a webserver for the quantitative analysis of protein–protein interfaces and prediction of residue hotspots. \textit{Bioinform Biol Insights} 9, 141–151. \doi{10.4137/BBI.S25928}.
+\bibitem{thesis} Tang X. \textit{Insights into the functional mechanism of Erv1, an essential component of mitochondrial biogenesis}. PhD thesis, University of Manchester, \urltext{https://pure.manchester.ac.uk/ws/portalfiles/portal/248790583/FULL_TEXT.PDF\#page=116}{section 5.6 and Figure 5.6}.
+\end{thebibliography}
+\endgroup
+\clearpage
+\appendix
+\section{Supplementary structural records}
+\subsection{Original modelling workflow}
+\begin{fig}
+\plate{.79}{006}
+\caption[Original modelling workflow]{\textbf{Original modelling workflow.} The project progressed from cofactor alignment through steric assessment, docking, side-chain reassignment and interface comparison. The contact matching and plane fits in the main text operate on the archived outputs of this workflow.}\label{workflow}
+\end{fig}
+\clearpage
+\subsection{Initial placements and numbering}
+\begin{tbl}
+\caption[Retained template placements]{\textbf{Twelve retained template placements.} Original screening record with the flavin and haem permutations, cofactor gap and atom labels. HEC is the haem residue label.}
+\plate{.86}{018}
+\end{tbl}
+
+The early orientation codes were subsequently renumbered. Placement numbers alone cannot link a starting arrangement to a final file. In particular, the screening table marks G12 as interacting with all three chains, while the associated narrative lists eight such cases and omits G12. The table gives nine cases and the text gives eight. The paired comparisons do not use that classification.
+\clearpage
+\subsection{Wild-type docking before the final round}
+\begin{tbl}
+\caption[First round, wild type]{\textbf{Wild type, first round.} The 14 retained clusters are shown in the original orientation notation. The final column gives the predicted binding free energy in kcal/mol.}
+\renewcommand{\arraystretch}{1.01}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrlr@{}}
+\toprule Group&Cluster&Score&Gap (Å)&FAD / haem&ΔG\\\midrule
+\rows{WT1}
+\bottomrule\end{tabular*}
+\end{tbl}
+\begin{tbl}
+\caption[Second round, wild type]{\textbf{Wild type, second round.} The last two columns give estimates before and after the SCWRL side-chain adjustment. Ten clusters proceeded to the third round.}
+\renewcommand{\arraystretch}{1.01}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrlrr@{}}
+\toprule Group&Cluster&Score&Gap (Å)&FAD / haem&ΔG&Adjusted ΔG\\\midrule
+\rows{WT2}
+\bottomrule\end{tabular*}
+\end{tbl}
+\clearpage
+\subsection{Variant docking before the final round}
+\begin{tbl}
+\caption[First round, variant]{\textbf{Variant, first round.} Eighteen retained clusters are listed. The printed atom labels refer to the conjugated rings.}
+\renewcommand{\arraystretch}{1.01}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrlr@{}}
+\toprule Group&Cluster&Score&Gap (Å)&FAD / haem&ΔG\\\midrule
+\rows{variant1}
+\bottomrule\end{tabular*}
+\tabnote{* The source gives −8.976 Å for G4 cluster 7. A separation cannot be negative. The original signed entry is preserved in the transcription and excluded from interpretation. CHS reproduces the printed G6 atom label.}
+\end{tbl}
+\begin{tbl}
+\caption[Second round, variant]{\textbf{Variant, second round.} Nine clusters remained. Note the 9.225 Å value for G1 cluster 3, which is reproduced by the earlier contact-matched export.}
+\renewcommand{\arraystretch}{1.01}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrlrr@{}}
+\toprule Group&Cluster&Score&Gap (Å)&FAD / haem&ΔG&Adjusted ΔG\\\midrule
+\rows{variant2}
+\bottomrule\end{tabular*}
+\end{tbl}
+\clearpage
+\subsection{Complete final-round measurements}
+\begin{tbl}
+\caption[All 16 final-round clusters]{\textbf{All retained clusters.} Asterisks identify the originally selected representatives. Scores retain the printed spread. Gap units are Å and predicted ΔG units are kcal/mol.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllrrlr@{}}
+\toprule Group&Form&Cluster&Score&Gap&FAD / haem&ΔG\\\midrule
+\rows{clusters}
+\bottomrule\end{tabular*}
+\end{tbl}
+\subsection{Differences between the original records}
+\textbf{G4 cluster identifier.} The wild-type cluster column and the selection narrative identify cluster 1. The accompanying code in the structural plate ends in C4. The table above follows the cluster column. No variant survived for G4, so the inconsistency has no effect on a paired difference.
+
+\textbf{G5 score.} The wild-type score is −67.8 in the final-round table and −67.5 in the selected comparison. Against the variant score of −78.0 these give changes of −10.2 and −10.5, respectively. Both readings preserve the same direction. The G5 gap assignments follow the labelled rows and the interface discussion, which agree with each other.
+
+\textbf{G6 atom labels.} The variant gap of 8.666 Å is assigned to C2/C3C in the final-round table and N3/C2D in the summary. Neither label recovers this number in the numbered MD3 files. The score assignments follow the labelled rows, which also agree with the cluster-selection discussion.
+
+\textbf{Sequence identity.} The alignment and wild-type structures support asparagine at position 131. The abbreviation Asp in one historical description conflicts with the CNWC sequence. The motif and coordinate labels are used throughout this report.
+\clearpage
+\subsection{Residues at the protein interface}
+The sequence maps record residue participation in the selected complexes. The first and second copies of the Erv1C sequence appear in red and cyan, respectively. Yellow marks positions on \cyt. A highlighted site denotes predicted contact in the indicated model. All assignments are computational predictions.
+
+\begin{fig}
+\begin{minipage}[t]{.484\linewidth}\centering\textbf{A}\quad Wild type\par\smallskip\plate{1}{034}\end{minipage}\hfill
+\begin{minipage}[t]{.484\linewidth}\centering\textbf{B}\quad Variant\par\smallskip\plate{1}{035}\end{minipage}
+\caption[Interface sequence maps]{\textbf{Interface sequence maps.} The residue numbering and highlights follow the original interface records. The shorter set of variant panels reflects the smaller number of retained orientations.}
+\end{fig}
+
+\subsection{Interpreting the maps}
+The presence of the same highlighted residue in two structures does not establish that it participates in the same interaction. Its partner can change while the residue remains part of the contact surface. This distinction underlies the atom-specific checks in the main analysis. A match requires the distance between two named atoms, whereas these maps reduce the contact information to a binary label at each sequence position.
+\clearpage
+\subsection{Contact classifications}
+\begin{tbl}
+\caption[Interface interaction classes in the paired models]{\textbf{Interface interaction classes in the paired models.} The original record groups predicted electrostatic interactions, salt bridges, van der Waals contacts and hydrogen bonds for the shared orientations. Yellow highlights mark pairs recorded in both forms.}
+\plate{1}{038}
+\end{tbl}
+
+The historical record is reproduced to preserve the original interaction assignments. Its residue numbering differs from that used in the combined docking chain. The labelled heavy-atom measurements used to identify coordinate files came from the separate PPCheck reports. This table is therefore not a list of the 129 measurements used for matching.
+
+\subsection{Reproducibility}
+The manuscript tables were typeset from the stored final-round measurements and derived comparison files. The public analysis scripts retain the original table entries, enumerate valid pairings, check the contact matrix and regenerate the figures. The detailed contact reports and full coordinates remain in the private project archive.
+
+The project folder contains a build script and the editable manuscript in XeLaTeX. The quantitative plots and graphical abstract are vector figures. The original structural images and sequence maps retain their archived resolution. The numeric docking tables were transcribed from the rendered pages. Their small panel codes and printed numerical precision have been preserved.
+
+\medskip
+\viewer\qquad\repo
+\end{document}

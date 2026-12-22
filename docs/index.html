@@ -1,42 +1,56 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Erv1C and cytochrome c · Jagadrupa Sahoo</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Erv1C–cytochrome c complexes | Jagadrupa Sahoo</title>
 <style>
-*{box-sizing:border-box}body{margin:0;color:#142e46;background:#f5f7f7;font:15px/1.5 system-ui,sans-serif}
-main{width:min(1190px,94%);margin:0 auto 50px}nav,header,.row,.tools,.legend{display:flex;align-items:center;justify-content:space-between;gap:12px}
-nav{padding:18px 0;border-bottom:1px solid #cbd6da;font-size:13px}a{color:#006c67;text-decoration:none}a:hover{text-decoration:underline}
-header{margin:24px 0;align-items:end}h1{font:normal clamp(30px,4vw,48px)/1.12 Georgia,serif;letter-spacing:-1.6px;margin:6px 0}
-h2{font:normal 26px/1.25 Georgia,serif;margin:8px 0}p{margin:6px 0;color:#465c6d}small,.k{color:#566a79;font-size:12px}.k{font-weight:700;letter-spacing:1.55px;text-transform:uppercase;color:#006e68}
-.grid{display:grid;grid-template-columns:1fr 330px;gap:16px}.box{border:1px solid #d5dfe2;border-radius:16px;background:white;min-width:0}
-.stage{display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#fff 24%,#f2f7f8)}
-canvas{cursor:grab;display:block;width:100%;height:100%;position:absolute;touch-action:none;outline-offset:-3px}canvas:active{cursor:grabbing}
-#view{flex:1;position:relative;min-height:395px}button{font:inherit;font-size:13px;cursor:pointer;background:white;border:1px solid #cedbdd;color:#253f53;padding:8px 12px;border-radius:8px}
-button:focus-visible,a:focus-visible{outline:3px solid #efae36}button:hover{background:#e8f4f3}button[aria-pressed=true]{background:#163951;border-color:#163951;color:white}
-.tools{padding:14px 16px 0;flex-wrap:wrap}.tools div{display:flex;gap:4px}.tools button{padding:7px 10px}.legend{gap:14px;justify-content:center;flex-wrap:wrap;font-size:12px;padding:12px;background:#fff;border-top:1px solid #e1eaed}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;background:var(--c)}
-#tip{position:absolute;bottom:8px;left:0;right:0;text-align:center;pointer-events:none;color:#607582;font-size:12px}
-aside{padding:20px}.number{font:normal 40px Georgia;color:#142e46}.meter{font-size:12px;color:#526877}.pick{display:grid;align-items:center;grid-template-columns:75px 1fr 49px;width:100%;margin:3px 0;gap:9px;text-align:left;border:1px solid transparent;padding:8px;font-size:13px;font-variant-numeric:tabular-nums}
-.pick span:last-child{text-align:right}.bar{height:6px;background:#e2ebef;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:#00877c}.var i{background:#b85933}.pick[aria-pressed=true] .bar{background:#456078}.pick[aria-pressed=true] i{background:#7bdfcf}
-#detail{border-top:1px solid #dce5e7;padding-top:12px;font-size:13px}#detail p{margin:4px 0}.note{font-size:13px;color:#8f461d}
-.lower{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding:25px;margin-top:16px}summary{cursor:pointer;color:#006c67}details{font-size:14px;margin:18px 3px}
-@media(max-width:850px){.grid,.lower{grid-template-columns:1fr}.lower{gap:16px}#view{min-height:clamp(330px,71vw,510px)}header{display:block}header p{font-size:14px}.pick{padding:10px}.tools{gap:7px;padding:9px}.tools button{padding:7px}.legend{gap:8px}nav{font-size:12px}.lower,aside{padding:16px}}
-</style>
-<main>
-<nav><strong>Jagadrupa Sahoo &nbsp; / &nbsp; Structural bioinformatics</strong><a href="https://github.com/jagadrupa/erv1c-cytochrome-c">GitHub ↗</a></nav>
-<header><div><div class="k">Interactive structure explorer</div><h1>Erv1C and cytochrome <em>c</em></h1><p>How consistently do the FAD and haem rings meet at a right angle?</p></div><a href="research_project_2.pdf">Research brief ↗</a></header>
+*{box-sizing:border-box}
+body{margin:0;color:#171c21;background:white;font:18px/1.42 "Times New Roman",Times,serif}
+main{width:min(1140px,94%);margin:22px auto 50px}
+nav,header,.tools,.legend,.status{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+nav{border-bottom:1px solid #222;padding-bottom:9px;font-size:16px}
+nav div{display:flex;gap:20px}a{color:#174c71;text-underline-offset:3px}
+h1{font-size:clamp(28px,3.2vw,40px);font-weight:normal;line-height:1.13;margin:22px 0 6px}
+p{margin:7px 0}header p{font-size:17px;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:1fr 315px;gap:28px;border-block:1.2px solid #222;padding:16px 0}
+.stage{display:flex;flex-direction:column;min-width:0}
+.tools{font-size:16px;gap:8px}.tools div{display:flex;gap:3px}
+button{color:inherit;background:#fff;border:1px solid #aeb5b9;font:inherit;cursor:pointer;padding:4px 11px;border-radius:2px}
+button:hover,.pick:hover{background:#edf2f4}button[aria-pressed=true]{border-color:#314a5c;color:#153a51;background:#e6eff4}
+button:focus-visible,canvas:focus-visible,a:focus-visible{outline:2px solid #8a4218;outline-offset:1px}
+#view{flex:1;position:relative;min-height:400px}
+canvas{position:absolute;width:100%;height:100%;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+.legend{justify-content:center;gap:14px;font-size:16px}
+.dot{display:inline-block;width:15px;height:7px;margin:0 6px 2px 0;background:var(--c)}
+aside{font-variant-numeric:tabular-nums}h2{font-size:19px;margin:0 0 8px}table{width:100%;border-collapse:collapse;font-size:16px;text-align:left}
+th{font-weight:normal;border-block:1px solid #333}td,th{padding:5px 7px}td{border-bottom:1px solid #e1e4e6}
+td:nth-child(n+2),th:nth-child(n+2){text-align:right}tr[data-current]{background:#e8f0f3;font-weight:bold}
+tbody tr{cursor:pointer}tbody tr:hover{background:#f0f2f3}
+.pick,.pick[aria-pressed=true]{padding:0;background:none;color:#154564;border:none;text-decoration:underline;text-underline-offset:3px}
+#detail{font-size:16px;min-height:100px;margin-top:12px}#detail p{margin:2px 0}.note{color:#803810}
+.status{margin-top:11px;font-size:16px;color:#374854}
+article{max-width:880px;margin:20px 0 36px}details{font-size:16px;line-height:1.5;margin:16px 0}summary{cursor:pointer;color:#174c71}
+@media(max-width:850px){.grid{grid-template-columns:1fr;gap:14px}#view{min-height:clamp(310px,74vw,500px)}.legend{font-size:14px;gap:8px}.tools button{padding:4px 7px}nav{gap:4px}main{margin:12px auto}.status{gap:2px}.tools{font-size:15px}#detail{min-height:0}td{padding:7px}}
+</style></head>
+<body><main>
+<nav><span>Jagadrupa Sahoo &nbsp; / &nbsp; University of Manchester</span><div><a href="research_project_2.pdf">Full report (PDF)</a><a href="https://github.com/jagadrupa/erv1c-cytochrome-c">Repository</a></div></nav>
+<header><div><h1>Erv1C–cytochrome <i>c</i> complexes</h1><p>Orientation of the flavin and haem rings in nine archived docking models</p></div></header>
 <div class="grid">
-<section class="box stage" aria-label="Interactive molecular model">
+<section class="stage" aria-label="Interactive molecular model">
 <div class="tools"><div id="modes"><button>Complex</button><button>Ring planes</button><button>Edge-on</button></div><div><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="reset">Reset</button><button id="spin" aria-pressed="false">Spin</button></div></div>
-<div id="view"><canvas tabindex="0" aria-label="Three-dimensional backbone traces and fitted ring planes. Rotate with arrow keys. Use plus or minus to zoom."></canvas><div id="tip">Drag to rotate · Scroll to zoom</div></div>
-<div class="legend"><span><i class="dot" style="--c:#097e79"></i>Erv1C I</span><span><i class="dot" style="--c:#526f9f"></i>Erv1C II</span><span><i class="dot" style="--c:#c75a36"></i>Cytochrome c</span><span><i class="dot" style="--c:#edaa15"></i>FAD</span><span><i class="dot" style="--c:#a72761"></i>Haem</span></div>
+<div id="view"><canvas tabindex="0" aria-label="Three-dimensional backbone traces and fitted ring planes. Rotate with arrow keys. Use plus or minus to zoom."></canvas></div>
+<div class="legend"><span><i class="dot" style="--c:#097e79"></i>Erv1C I</span><span><i class="dot" style="--c:#526f9f"></i>Erv1C II</span><span><i class="dot" style="--c:#c75a36"></i>Cytochrome <i>c</i></span><span><i class="dot" style="--c:#edaa15"></i>FAD</span><span><i class="dot" style="--c:#a72761"></i>Haem</span></div>
 </section>
-<aside class="box">
-<div class="k">Ring-plane angle</div><div class="row"><strong id="active"></strong><span class="number" id="angle"></span></div>
-<div class="row meter"><span>Parallel · 0°</span><span>90° · Perpendicular</span></div>
-<div id="list"></div><div id="detail" aria-live="polite"></div></aside></div>
-<section class="box lower"><div><div class="k">Orientation</div><h2>One angle cannot describe every pose</h2><p>G3 is close to perpendicular at 87.7°. The G1 wild-type model is much flatter at 23.5°. Select <b>Edge-on</b> to see both ring planes in profile. The angle remains the same as you rotate the view.</p></div>
-<div><div class="k">Distance and score</div><h2>Lower scores, mixed distances</h2><p>Across seven comparisons in the report, all seven variant scores were lower, but only three gaps shortened. Only three of the nine displayed models also match the printed cofactor gap and labels. Those three have the largest angles. Relying on them alone would give a misleadingly narrow range.</p></div></section>
-<details><summary>What the viewer shows and how the models were checked</summary><p>Each model reproduces all usable heavy-atom distances from one archived contact report. Group assignments are provisional. WT means wild type. The G1 variant matches an earlier export. The archive cannot establish that every displayed pose was used for the final docking table.</p><p>Smoothed, reduced backbone traces show overall shape. Discs show the planes of the nearer FAD ring system and the haem ring. Disc sizes are illustrative. Angles use the full archived coordinates, independently of camera position. The acute angle is between 0° and 90°. Static poses cannot establish electron transfer rates or enzyme activity.</p><a href="https://github.com/jagadrupa/erv1c-cytochrome-c/blob/main/docs/geometry.md">Analysis details ↗</a></details>
-</main>
-<script src="poses.js"></script><script src="viewer.js"></script>
-</html>
+<aside>
+<h2>Model selection</h2>
+<table aria-label="Contact-matched models"><thead><tr><th>Model</th><th>Angle</th><th>Gap match</th></tr></thead><tbody id="list"></tbody></table>
+<div id="detail" aria-live="polite"></div></aside></div>
+<div class="status"><span>Drag to rotate. Scroll to zoom. Choose Edge-on to compare ring inclinations.</span><span>WT = wild type</span></div>
+<article>
+<p><b>Figure.</b> The gold and magenta discs indicate the fitted ring planes of the nearer FAD and the haem group. The acute angle ranges from 0° for parallel planes to 90° for perpendicular planes. The three models that reproduce the reported cofactor gap and atom labels have the three largest angles. All three are wild type.</p>
+<details><summary>Model identification and display conventions</summary>
+<p>Each displayed model agrees with every eligible heavy-atom distance in one contact report. The gap check asks a separate question. Does the same file also reproduce the reported cofactor separation using the named atoms? An unresolved gap leaves the final model assignment uncertain. The G1 variant comes from an earlier docking round.</p>
+<p>The traces are smoothed, subsampled alpha-carbon coordinates. The discs indicate orientation and are drawn over the traces for visibility. Their sizes are illustrative. Angles were calculated before smoothing. The structures cannot establish a reaction rate or the frequency of a pose in solution.</p>
+<a href="https://github.com/jagadrupa/erv1c-cytochrome-c/blob/main/docs/geometry.md">Geometry calculations</a></details></article>
+</main><script src="poses.js"></script><script src="viewer.js"></script></body></html>
