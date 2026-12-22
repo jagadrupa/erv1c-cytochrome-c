@@ -13,18 +13,22 @@ const picks=poses.map((p,i)=>{
  b.className='pick';
  b.textContent=p.group+' '+p.form;
  tr.insertCell().appendChild(b);
+ tr.insertCell().textContent=p.count;
  tr.insertCell().textContent=p.angles[0].toFixed(1)+'°';
- tr.insertCell().textContent=p.compatible?'Yes':'Unresolved';
  tr.onclick=()=>{index=i;select()};
  $('#list').appendChild(tr);
  return b;
 });
 function select(){
  const p=poses[index];
- $('#detail').innerHTML='<b>'+p.group+' '+(p.form==='WT'?'wild type':'variant')+'</b> &nbsp; '+p.file+
-   '<p>'+p.count+' of '+p.count+' contact distances agree.</p>'+
-   '<p>Alternative plane fits &nbsp; '+p.angles.slice(1).map(a=>a.toFixed(1)+'°').join(' and ')+'</p>'+
-   (index===1?'<div class="note">Earlier export. Final pose uncertain.</div>':'');
+ const key=p.group+' '+p.form, row=docking[key];
+ $('#detail').innerHTML=`
+   <p>Structure &nbsp; ${p.file}</p>
+   <h2>Final-round docking results</h2>
+   <p>${key} &nbsp; · &nbsp; Cluster ${row.cluster}</p>
+   <p>Reported gap &nbsp; ${row.distance_A} Å &nbsp; (${row.atoms.replace('_',' / ')})</p>
+   <p>HADDOCK score &nbsp; ${row.haddock} ± ${row.reported_spread}</p>
+   <p>Predicted ΔG &nbsp; ${row.predicted_dG_kcal_mol} kcal/mol</p>`.replace(/-([0-9])/g,'−$1');
  picks.forEach((b,i)=>{
    b.setAttribute('aria-pressed',i===index);
    b.closest('tr').toggleAttribute('data-current',i===index);

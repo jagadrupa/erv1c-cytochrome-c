@@ -28,7 +28,7 @@ th{font-weight:normal;border-block:1px solid #333}td,th{padding:5px 7px}td{borde
 td:nth-child(n+2),th:nth-child(n+2){text-align:right}tr[data-current]{background:#e8f0f3;font-weight:bold}
 tbody tr{cursor:pointer}tbody tr:hover{background:#f0f2f3}
 .pick,.pick[aria-pressed=true]{padding:0;background:none;color:#154564;border:none;text-decoration:underline;text-underline-offset:3px}
-#detail{font-size:16px;min-height:100px;margin-top:12px}#detail p{margin:2px 0}.note{color:#803810}
+#detail{font-size:16px;min-height:100px;margin-top:12px}#detail p{margin:2px 0}#detail h2{border-top:1px solid #333;padding-top:9px;margin:10px 0 4px}
 .status{margin-top:11px;font-size:16px;color:#374854}
 article{max-width:880px;margin:20px 0 36px}details{font-size:16px;line-height:1.5;margin:16px 0}summary{cursor:pointer;color:#174c71}
 @media(max-width:850px){.grid{grid-template-columns:1fr;gap:14px}#view{min-height:clamp(310px,74vw,500px)}.legend{font-size:14px;gap:8px}.tools button{padding:4px 7px}nav{gap:4px}main{margin:12px auto}.status{gap:2px}.tools{font-size:15px}#detail{min-height:0}td{padding:7px}}
@@ -43,14 +43,14 @@ article{max-width:880px;margin:20px 0 36px}details{font-size:16px;line-height:1.
 <div class="legend"><span><i class="dot" style="--c:#097e79"></i>Erv1C I</span><span><i class="dot" style="--c:#526f9f"></i>Erv1C II</span><span><i class="dot" style="--c:#c75a36"></i>Cytochrome <i>c</i></span><span><i class="dot" style="--c:#edaa15"></i>FAD</span><span><i class="dot" style="--c:#a72761"></i>Haem</span></div>
 </section>
 <aside>
-<h2>Model selection</h2>
-<table aria-label="Contact-matched models"><thead><tr><th>Model</th><th>Angle</th><th>Gap match</th></tr></thead><tbody id="list"></tbody></table>
+<h2>Archived structures</h2>
+<table aria-label="Contact-matched models"><thead><tr><th>Model</th><th>Contacts</th><th>Angle</th></tr></thead><tbody id="list"></tbody></table>
 <div id="detail" aria-live="polite"></div></aside></div>
 <div class="status"><span>Drag to rotate. Scroll to zoom. Choose Edge-on to compare ring inclinations.</span><span>WT = wild type</span></div>
 <article>
-<p><b>Figure.</b> The gold and magenta discs indicate the fitted ring planes of the nearer FAD and the haem group. The acute angle ranges from 0° for parallel planes to 90° for perpendicular planes. The three models that reproduce the reported cofactor gap and atom labels have the three largest angles. All three are wild type.</p>
+<p><b>Figure.</b> The gold and magenta discs indicate the fitted ring planes of the nearer FAD and the haem group. The acute angle ranges from 0° for parallel planes to 90° for perpendicular planes. The angles describe the displayed structures. The docking results come from the original final-round tables for the selected group and protein form.</p>
 <details><summary>Model identification and display conventions</summary>
-<p>Each displayed model agrees with every eligible heavy-atom distance in one contact report. The gap check asks a separate question. Does the same file also reproduce the reported cofactor separation using the named atoms? An unresolved gap leaves the final model assignment uncertain. The G1 variant comes from an earlier docking round.</p>
+<p>The Contacts column counts the heavy-atom distances used to identify each archived structure from its interface report. The G1 variant view uses a second-round structure. The reported gap is the distance between the labelled FAD and haem atoms in the docking table.</p>
 <p>The traces are smoothed, subsampled alpha-carbon coordinates. The discs indicate orientation and are drawn over the traces for visibility. Their sizes are illustrative. Angles were calculated before smoothing. The structures cannot establish a reaction rate or the frequency of a pose in solution.</p>
 <a href="https://github.com/jagadrupa/erv1c-cytochrome-c/blob/main/docs/geometry.md">Geometry calculations</a></details></article>
-</main><script src="poses.js"></script><script src="viewer.js"></script></body></html>
+</main><script src="poses.js"></script><script src="docking.js"></script><script src="viewer.js?v=2"></script></body></html>

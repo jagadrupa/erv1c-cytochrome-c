@@ -2,6 +2,7 @@
 from decimal import Decimal as D
 from itertools import product
 import csv
+import json
 from pathlib import Path
 import sys
 
@@ -58,6 +59,23 @@ def main():
     write('pairs.csv', paired)
     write('coordinate_checks.csv', list(audit(rows, read('data/archive.csv'))))
     selected = {key(r): r for r in rows if r['selected']=='1'}
+    # Keep the offline viewer and the public table tied to the same selection.
+    representatives = {f"{g} {form}": row for (g, form, _), row in sorted(selected.items())}
+    if len(representatives) != 9 or len(selected) != 9:
+        raise ValueError("Expected one selected cluster per group and form")
+    (ROOT / 'docs/docking.js').write_text(
+        'const docking = ' + json.dumps(representatives, indent=2) + ';\n')
+    table = ['| Group | Form | Cluster | HADDOCK score | Gap (Å) | FAD / haem | ΔG (kcal/mol) |',
+             '|---|---|---:|---:|---:|---|---:|']
+    for row in representatives.values():
+        fields = [row['group'], row['form'], row['cluster'], row['haddock'], row['distance_A'],
+                  row['atoms'].replace('_', ' / '), row['predicted_dG_kcal_mol']]
+        table.append('| ' + ' | '.join(fields).replace('-', '−') + ' |')
+    readme = ROOT / 'README.md'
+    start, end = '<!-- docking:start -->', '<!-- docking:end -->'
+    before, body = readme.read_text().split(start)
+    _, after = body.split(end)
+    readme.write_text(before + start + '\n' + '\n'.join(table) + '\n' + end + after)
     differences = []
     for r in read('models.csv'):
         source = selected[key(r)]
