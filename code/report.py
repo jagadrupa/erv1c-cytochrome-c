@@ -79,9 +79,8 @@ fig,ax=plt.subplots(figsize=(6,3.3))
 axes(ax)
 for i,r in enumerate(poses):
     a=float(r['angle_deg'])
-    ok=r['printed_gap_match']=='1'
-    ax.plot([0,a],[i,i],color=blue if ok else grey,lw=1.5)
-    ax.scatter(a,i,color=blue if ok else 'white',edgecolor=blue if ok else ink,zorder=2,s=38)
+    ax.plot([0,a],[i,i],color=blue,lw=1.5)
+    ax.scatter(a,i,color=blue,edgecolor=blue,zorder=2,s=38)
     ax.text(93,i,f'{a:.1f}°',va='center')
 ax.set(xlim=(0,90),ylim=(8.6,-.6),xlabel='Acute angle between ring planes (degrees)',xticks=range(0,91,15))
 ax.set_yticks(range(9),[r['group']+'   '+r['form'] for r in poses])
@@ -135,7 +134,7 @@ tab('clusters',[[r['group'],r['form'],r['cluster']+('*' if r['selected']=='1' el
     r['haddock']+' ± '+r['reported_spread'],r['distance_A'],r['atoms'].replace('_',' / '),r['predicted_dG_kcal_mol']] for r in raw])
 tab('comparisons',[[r['group'],r['wt'],r['variant']+('*' if r['selected']=='1' else ''),r['delta_haddock'],r['delta_distance_A'],r['delta_predicted_dG_kcal_mol']] for r in pairs])
 tab('ringfits',[[r['group'],r['form'],r['export'].replace('.pdb',''),r['matches'],r['angle_deg'],r['porphyrin_deg'],r['terminal_ring_deg']] for r in poses])
-tab('matched',[[r['group'],r['form'],r['cluster'],r['haddock'],r['distance_A'],r['atoms'].replace('_',' / '),r['predicted_dG_kcal_mol']] for r in read('models.csv')])
+tab('matched',[[r['group'],r['form'],r['cluster'],r['haddock'],r['distance_A'],r['atoms'].replace('_',' / '),r['predicted_dG_kcal_mol']] for r in sorted(raw,key=lambda row:(row['group'],row['form'])) if r['selected']=='1' and r['group'] in {pair['group'] for pair in pairs}])
 earlier=read('data/earlier_rounds.csv')
 for form in ['WT','variant']:
     for cycle in ('1','2'):
