@@ -1,0 +1,7 @@
+group,form,cluster,haddock,reported_spread,distance_A,predicted_dG_kcal_mol
+G1,WT,6,-84.5,1.6,11.049,-9.8
+G1,variant,3,-94.4,1.4,9.164,-9.9
+G5,WT,1,-67.5,1.6,10.824,-8.9
+G5,variant,6,-78.0,1.7,8.122,-9.8
+G6,WT,3,-92.5,2.0,8.173,-9.1
+G6,variant,10,-102.3,0.9,8.666,-10.1
