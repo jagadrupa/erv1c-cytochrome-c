@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="500" height="175" preserveAspectRatio="xMinYMin meet" viewBox="0 0 500 175" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="500" height="175"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-175)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="500" height="175" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="12" y="151" style="font-family: Helvetica-Bold; font-size: 13px;fill: rgb(7%,18%,27%); stroke:none;" transform="translate(0,302) scale(1,-1)">Reported distances with a coordinate match</text>
+			<text x="12" y="105" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(28%,37%,46%); stroke:none;" transform="translate(0,210) scale(1,-1)">Wild type</text>
+			<rect x="82" y="97" width="37" height="24" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(87%,91%,93%); fill-rule: evenodd;"/>
+			<text x="90.744" y="105" style="font-family: Helvetica-Bold; font-size: 9px;fill: rgb(7%,18%,27%); stroke:none;" transform="translate(0,210) scale(1,-1)">G1.6</text>
+			<rect x="122" y="97" width="37" height="24" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,46%,41%); fill-rule: evenodd;"/>
+			<text x="130.744" y="105" style="font-family: Helvetica-Bold; font-size: 9px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,210) scale(1,-1)">G2.7</text>
+			<rect x="162" y="97" width="37" height="24" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,46%,41%); fill-rule: evenodd;"/>
+			<text x="168.242" y="105" style="font-family: Helvetica-Bold; font-size: 9px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,210) scale(1,-1)">G2.11</text>
+			<rect x="202" y="97" width="37" height="24" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,46%,41%); fill-rule: evenodd;"/>
+			<text x="210.744" y="105" style="font-family: Helvetica-Bold; font-size: 9px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,210) scale(1,-1)">G3.1</text>
+			<rect x="242" y="97" width="37" height="24" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(87%,91%,93%); fill-rule: evenodd;"/>
+			<text x="250.744" y="105" style="font-family: Helvetica-Bold; font-size: 9px;fill: rgb(7%,18%,27%); stroke:none;" transform="translate(0,210) scale(1,-1)">G3.4</text>
+			<rect x="282" y="97" width="37" height="24" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(87%,91%,93%); fill-rule: evenodd;"/>
+			<text x="290.744" y="105" style="font-family: Helvetica-Bold; font-size: 9px;fill: rgb(7%,18%,27%); stroke:none;" transform="translate(0,210) scale(1,-1)">G4.1</text>
+			<rect x="322" y="97" width="37" height="24" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(87%,91%,93%); fill-rule: evenodd;"/>
+			<text x="330.744" y="105" style="font-family: Helvetica-Bold; font-size: 9px;fill: rgb(7%,18%,27%); stroke:none;" transform="translate(0,210) scale(1,-1)">G4.2</text>
+			<rect x="362" y="97" width="37" height="24" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(87%,91%,93%); fill-rule: evenodd;"/>
+			<text x="370.744" y="105" style="font-family: Helvetica-Bold; font-size: 9px;fill: rgb(7%,18%,27%); stroke:none;" transform="translate(0,210) scale(1,-1)">G5.1</text>
+			<rect x="402" y="97" width="37" height="24" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,46%,41%); fill-rule: evenodd;"/>
+			<text x="410.744" y="105" style="font-family: Helvetica-Bold; font-size: 9px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,210) scale(1,-1)">G6.3</text>
+			<text x="462.594" y="105" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(7%,18%,27%); stroke:none;" transform="translate(0,210) scale(1,-1)">4 / 9</text>
+			<text x="12" y="58" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(28%,37%,46%); stroke:none;" transform="translate(0,116) scale(1,-1)">Variant</text>
+			<rect x="82" y="50" width="37" height="24" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(87%,91%,93%); fill-rule: evenodd;"/>
+			<text x="90.744" y="58" style="font-family: Helvetica-Bold; font-size: 9px;fill: rgb(7%,18%,27%); stroke:none;" transform="translate(0,116) scale(1,-1)">G1.3</text>
+			<rect x="122" y="50" width="37" height="24" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(87%,91%,93%); fill-rule: evenodd;"/>
+			<text x="130.744" y="58" style="font-family: Helvetica-Bold; font-size: 9px;fill: rgb(7%,18%,27%); stroke:none;" transform="translate(0,116) scale(1,-1)">G1.6</text>
+			<rect x="162" y="50" width="37" height="24" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(87%,91%,93%); fill-rule: evenodd;"/>
+			<text x="170.744" y="58" style="font-family: Helvetica-Bold; font-size: 9px;fill: rgb(7%,18%,27%); stroke:none;" transform="translate(0,116) scale(1,-1)">G5.5</text>
+			<rect x="202" y="50" width="37" height="24" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,46%,41%); fill-rule: evenodd;"/>
+			<text x="210.744" y="58" style="font-family: Helvetica-Bold; font-size: 9px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,116) scale(1,-1)">G5.1</text>
+			<rect x="242" y="50" width="37" height="24" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(87%,91%,93%); fill-rule: evenodd;"/>
+			<text x="250.744" y="58" style="font-family: Helvetica-Bold; font-size: 9px;fill: rgb(7%,18%,27%); stroke:none;" transform="translate(0,116) scale(1,-1)">G5.6</text>
+			<rect x="282" y="50" width="37" height="24" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(87%,91%,93%); fill-rule: evenodd;"/>
+			<text x="288.242" y="58" style="font-family: Helvetica-Bold; font-size: 9px;fill: rgb(7%,18%,27%); stroke:none;" transform="translate(0,116) scale(1,-1)">G6.10</text>
+			<rect x="322" y="50" width="37" height="24" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(87%,91%,93%); fill-rule: evenodd;"/>
+			<text x="330.744" y="58" style="font-family: Helvetica-Bold; font-size: 9px;fill: rgb(7%,18%,27%); stroke:none;" transform="translate(0,116) scale(1,-1)">G6.5</text>
+			<text x="462.594" y="58" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(7%,18%,27%); stroke:none;" transform="translate(0,116) scale(1,-1)">1 / 7</text>
+			<text x="12" y="16" style="font-family: Helvetica; font-size: 10px;fill: rgb(28%,37%,46%); stroke:none;" transform="translate(0,32) scale(1,-1)">Each tile identifies group.cluster. Teal indicates agreement within 0.0005 Å for the named pair.</text>
+		</g>
+	</g>
+</svg>

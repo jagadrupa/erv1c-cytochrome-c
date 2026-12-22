@@ -1,0 +1,17 @@
+group,form,cluster,atoms,distance_A,files_checked,compatible_files
+G1,WT,6,C2_C3C,11.049,9,
+G2,WT,7,C2_C3C,7.685,9,1_7.pdb
+G2,WT,11,C2_C3C,8.844,9,1_11.pdb
+G3,WT,1,C2_C3C,8.143,9,2_1.pdb
+G3,WT,4,C2_C3C,12.069,9,
+G4,WT,1,C2_C2D,8.422,9,
+G4,WT,2,C2_C3C,10.575,9,
+G5,WT,1,C2_C3C,10.824,9,
+G6,WT,3,C2_C3C,8.173,9,11_3.pdb
+G1,variant,3,C2_C3C,9.164,9,
+G1,variant,6,C2_C3D,12.324,9,
+G5,variant,5,C2_C3D,11.469,9,
+G5,variant,1,C2_C3D,9.800,9,10_1.pdb
+G5,variant,6,N3_C2D,8.122,9,
+G6,variant,10,C2_C3C,8.666,9,
+G6,variant,5,N3_CHD,13.579,9,
